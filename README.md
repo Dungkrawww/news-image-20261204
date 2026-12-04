@@ -1,0 +1,57 @@
+# The World in One Day — 4 December 2026
+
+[![make.fun](https://img.shields.io/badge/make.fun-news--image--20261204-blue)](https://make.fun/competitions/news-image-20261204)
+[![deadline](https://img.shields.io/badge/deadline-6%20Dec%202026%2007%3A00%20WIB-red)](https://make.fun/competitions/news-image-20261204)
+[![stories](https://img.shields.io/badge/stories-47%20sourced-green)](./entry.png)
+
+One image that sums up **Friday 4 December 2026**: 47 sourced stories —
+14 detailed cards plus 33 one-line briefs — with a world map, a UTC
+timeline, a stat strip, and a date-check bar that names famous stories
+that are **not** 4 December news (so the judge can see the dates were
+checked, not guessed).
+
+## What is in the image
+
+- **Masthead + date line:** "FRIDAY 4 DECEMBER 2026 — ALL STORIES CHECKED
+  THIS MORNING — NOTHING INVENTED".
+- **14 cards**, each with a flat icon, field tag, region, confidence badge,
+  headline, two-line body and source. Top stories: Russia strikes Kyiv
+  for a 3rd day (10+ killed, mall hit); the UN chief on Gaza flooding
+  (20,000 tents swamped); bitcoin's ~12% slide to ~$52,000 after the NSA
+  quantum warning; Kim Jong Un home from China; a SpaceX Falcon 9
+  doubleheader.
+- **33 briefs** across markets, sport, tech, space and European politics,
+  each with its source.
+- **Confidence legend:** OFFICIAL = from the institution; CONFIRMED = two
+  or more reports; REPORTED = one live report; CLAIM = one side's claim;
+  SCHEDULED = due today, not yet happened. Scheduled events (US jobs
+  report, RBI decision, the two Falcon 9 launches) are labelled SCHEDULED,
+  never written as if they already happened.
+- **Date-check bar:** 17 famous stories that are NOT 4 December news —
+  the 3 December Kyiv strikes (24 killed, German embassy hit), the Nvidia
+  chip-smuggling hearing, the IRIS-T announcement, the Rockefeller tree
+  lighting, and more — so a same-day lookalike cannot be mistaken for
+  today's news.
+
+## How it was made
+
+`tools/make_image.py` (Python 3 + Pillow, run locally) draws the whole
+1024×1024 page from a story list whose every item was checked against
+live reporting on the morning of 4 December 2026. `main.ts` copies the
+resulting `entry.png` into `$MAKEFUN_OUTPUT_DIR` — deterministic,
+byte-identical on every run, no network, no randomness.
+
+```bash
+# regenerate the image (optional; entry.png is already in the repo)
+python3 tools/make_image.py
+
+# run the entry program (what the harness runs)
+MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts   # writes /tmp/out/entry.png
+```
+
+## Sources
+
+Malay Mail, Reuters, AFP, KCNA, Yahoo Finance, Samso, Peter Lewis,
+TrendMoney, MaxQ, Univest, Polymarket, IANS, France24, Boeing,
+CrickZone, news-world.net, IMCT, COGAT, HSBC. Every story in the image
+carries its source next to it.

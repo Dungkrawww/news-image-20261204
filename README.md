@@ -1,8 +1,10 @@
 # The World in One Day — 4 December 2026
 
-[![make.fun](https://img.shields.io/badge/make.fun-news--image--20261204-blue)](https://make.fun/competitions/news-image-20261204)
-[![deadline](https://img.shields.io/badge/deadline-6%20Dec%202026%2007%3A00%20WIB-red)](https://make.fun/competitions/news-image-20261204)
+[![make.fun](https://img.shields.io/badge/make.fun-news--image--20261204-blue)](https://make.fun/bounty/news-image-20261204)
+[![deadline](https://img.shields.io/badge/deadline-6%20Dec%202026%2007%3A00%20WIB-red)](https://make.fun/bounty/news-image-20261204)
 [![stories](https://img.shields.io/badge/stories-47%20sourced-green)](./entry.png)
+
+Competition: https://make.fun/bounty/news-image-20261204
 
 One image that sums up **Friday 4 December 2026**: 47 sourced stories —
 14 detailed cards plus 33 one-line briefs — with a world map, a UTC

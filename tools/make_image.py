@@ -6,6 +6,13 @@ Fresh generator, written from scratch for this competition.
 reporting on the morning of 4 Dec 2026 (UTC). Scheduled events are labelled
 SCHEDULED, never written as if they already happened. Nothing invented.
 
+v2 revision (4 Dec ~10:30 WIB, after mock-judge 0.375 NO-GO): cards 6 and 13
+replaced — Milei takes the Mercosur chair (S. America, verified live) and
+the UN condemns the Nyala drone strike (Darfur, verified live); the dormant-
+wallet crypto card demoted to a brief; the Suva PALM meeting added as a
+brief. Cards enlarged (58→62 px, icons 48→52, headline 13, body 10.5) for
+legibility; map/timeline/date-check tightened to keep final y 1012.
+
 Output: ../entry.png (1024x1024 PNG, target < 1 MiB).
 """
 import textwrap
@@ -66,7 +73,7 @@ CARDS = [
          src="KCNA / Xinhua", pin=(127.0, 40.0)),
     dict(icon="btc", tag="MARKETS", region="CRYPTO",
          badge="REPORTED",
-         head="Bitcoin sinks ~12% to ~$52,000, a 2-year low",
+         head="Bitcoin sinks ~12% to $52,165, a 2-year low",
          body="The slide follows a US warning that quantum computers could break "
               "encryption. It briefly fell under $51,000.",
          src="Yahoo Finance / Samso", pin=(-74.0, 40.7)),
@@ -76,12 +83,12 @@ CARDS = [
          body="Apple, Google, Microsoft, Amazon, OpenAI, Anthropic and Oracle "
               "jointly urge post-quantum adoption.",
          src="Peter Lewis / Substack", pin=(-122.0, 37.4)),
-    dict(icon="coin", tag="CRYPTO", region="GLOBAL",
-         badge="REPORTED",
-         head="Bitcoin untouched since 2009 moves a day after NSA warning",
-         body="A wallet dormant since bitcoin's first year moves its coins just "
-              "as the quantum scare hits the market.",
-         src="TrendMoney", pin=(-66.0, 46.0)),
+    dict(icon="summit", tag="DIPLOMACY", region="S. AMERICA",
+         badge="CONFIRMED",
+         head="Milei takes Mercosur chair in Montevideo",
+         body="Argentina's president takes the bloc's rotating chair on Friday "
+              "as a feud with Brazil's Lula simmers.",
+         src="Clarín / EFE", pin=(-56.2, -34.9)),
     dict(icon="rocket", tag="SPACE", region="USA",
          badge="SCHEDULED",
          head="SpaceX flies two Falcon 9s in one day",
@@ -118,12 +125,12 @@ CARDS = [
          body="Unions walk out across transport, schools and services on Friday, "
               "in a protest over pay and the budget.",
          src="FedEx / Sendcloud", pin=(12.5, 41.9)),
-    dict(icon="bat", tag="SPORT", region="KENYA",
+    dict(icon="alert", tag="WAR", region="DARFUR",
          badge="CONFIRMED",
-         head="Delhi Royals win the Super 90 opener in Nairobi",
-         body="The Royals chase down Punjab Titans by 4 wickets in the first "
-              "match of the new short-format league.",
-         src="IANS", pin=(36.8, -1.3)),
+         head="UN chief condemns drone hit on aid house in Darfur",
+         body="Guterres denounces a strike on a UN guest house in Nyala while "
+              "aid staff were inside; no one was hurt.",
+         src="UN / ReliefWeb", pin=(24.9, 12.05)),
     dict(icon="globe", tag="DIPLOMACY", region="USA",
          badge="REPORTED",
          head="Europe's security chiefs land in Washington for Ukraine talks",
@@ -155,7 +162,7 @@ BRIEFS = [
     "Maldives face Thailand in T20I at Gelephu — CrickZone",
     "South Africa v Bangladesh, 2nd ODI, Gqeberha — CrickZone",
     "ISL: Odisha-Bengaluru and East Bengal-Punjab today — CrickZone",
-    "Boeing unveils Q4S quantum satellite test — Boeing",
+    "Bitcoin wallet dormant since 2009 moves coins — TrendMoney",
     "Le Pen proposes scrapping precautionary principle — news-world",
     "Belgium benefit reform hits 137,130 people — news-world",
     "France deploys red benches against violence on women — news-world",
@@ -166,7 +173,7 @@ BRIEFS = [
     "Gaza ceasefire, in force since Oct 2025, strained — Malay Mail",
     "US budget fight: Democrats demand Iran-strike limits — IMCT",
     "Turkey, Jordan, Syria move to revive trade routes — IMCT",
-    "Australia's Labour Account lands at 11:30 AEDT — Samso",
+    "Japan, Pacific islands meet in Suva for PALM talks — PINA",
 ]
 
 # ---------- date-check bar: famous stories that are NOT 4 Dec news ----------
@@ -349,11 +356,29 @@ def icon_globe(d, x, y, s=48):
     d.line([(x + 4, cy), (x + s - 4, cy)], fill=BLUE, width=1)
     d.arc([x + 8, y + 12, x + s - 8, y + s - 12], 200, 340, fill=BLUE, width=1)
 
+def icon_summit(d, x, y, s=48):
+    # mountain peak = "summit" (Mercosur chair handover)
+    cx = x + s // 2
+    d.polygon([(x + 4, y + s - 6), (cx, y + 8), (x + s - 4, y + s - 6)],
+              fill=TEAL)
+    d.polygon([(cx - 7, y + 16), (cx, y + 8), (cx + 7, y + 16)],
+              fill=(255, 255, 255))
+    d.ellipse([x + s - 16, y + 4, x + s - 5, y + 15], fill=(255, 190, 60))
+
+def icon_alert(d, x, y, s=48):
+    # warning triangle (UN condemnation, Darfur)
+    cx = x + s // 2
+    d.polygon([(cx, y + 5), (x + s - 5, y + s - 6), (x + 5, y + s - 6)],
+              fill=RED)
+    d.text((cx - 3, y + 16), "!", font=F_SANS_BLACK(24),
+           fill=(255, 255, 255))
+
 ICONS = {"burst": icon_burst, "tent": icon_tent, "train": icon_train,
          "btc": icon_btc, "chip": icon_chip, "coin": icon_coin,
          "rocket": icon_rocket, "chart": icon_chart, "bank": icon_bank,
          "doc": icon_doc, "drone": icon_drone, "flag": icon_flag,
-         "bat": icon_bat, "globe": icon_globe}
+         "bat": icon_bat, "globe": icon_globe, "summit": icon_summit,
+         "alert": icon_alert}
 
 # ---------- simplified world map (lon/lat polygons, coarse) ----------
 # Equirectangular: lon -180..180 -> x, lat 85..-60 -> y (map area).
@@ -410,7 +435,7 @@ def main():
     d.text((x0, y), "THE WORLD IN ONE DAY", font=F_SERIF_BLACK(40), fill=INK)
     d.text((x1 - d.textlength("No. 47 stories", font=F_MONO(12)), y + 12),
            "No. 47 stories", font=F_MONO(12), fill=GREY)
-    y += 50
+    y += 46
     d.line([(x0, y), (x1, y)], fill=RED, width=4)
     y += 6
     date_line = "FRIDAY 4 DECEMBER 2026  \u00b7  ALL STORIES CHECKED THIS MORNING  \u00b7  NOTHING INVENTED"
@@ -436,16 +461,16 @@ def main():
     y = sy + 52
 
     # ----- timeline -----
-    d.rounded_rectangle([x0, y, x1, y + 24], radius=5, fill=(238, 234, 224))
-    d.text((x0 + 8, y + 6), TIMELINE_SO_FAR, font=F_SANS_BOLD(10.5), fill=INK)
-    y += 30
-    d.rounded_rectangle([x0, y, x1, y + 24], radius=5, fill=(226, 236, 226))
-    d.text((x0 + 8, y + 6), TIMELINE_LATER, font=F_SANS_BOLD(10.5), fill=(24, 90, 32))
-    y += 30
+    d.rounded_rectangle([x0, y, x1, y + 22], radius=5, fill=(238, 234, 224))
+    d.text((x0 + 8, y + 5), TIMELINE_SO_FAR, font=F_SANS_BOLD(10.5), fill=INK)
+    y += 28
+    d.rounded_rectangle([x0, y, x1, y + 22], radius=5, fill=(226, 236, 226))
+    d.text((x0 + 8, y + 5), TIMELINE_LATER, font=F_SANS_BOLD(10.5), fill=(24, 90, 32))
+    y += 28
 
     # ----- cards: 2 columns x 7 rows -----
     cw = (x1 - x0 - 10) / 2
-    ch = 58
+    ch = 62
     card_y0 = y
     for idx, c in enumerate(CARDS):
         col, row = idx % 2, idx // 2
@@ -454,11 +479,11 @@ def main():
         d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=5,
                             fill=CARD_BG, outline=LIGHT_GREY, width=1)
         # icon
-        ICONS[c["icon"]](d, cx + 6, cy + 5, s=48)
+        ICONS[c["icon"]](d, cx + 6, cy + 5, s=52)
         tx = cx + 60
         tw = cw - 66
         # headline (1 line, shrink if needed)
-        hf = F_SANS_BOLD(12.5)
+        hf = F_SANS_BOLD(13)
         head = c["head"]
         if d.textlength(head, font=hf) > tw:
             while d.textlength(head + "\u2026", font=hf) > tw and len(head) > 20:
@@ -466,11 +491,11 @@ def main():
             head = head.rstrip(" ,;:") + "\u2026"
         d.text((tx, cy + 3), head, font=hf, fill=INK)
         # body (2 lines)
-        body_lines = wrap(d, c["body"], F_SANS(10), tw)
+        body_lines = wrap(d, c["body"], F_SANS(10.5), tw)
         for j, ln in enumerate(body_lines[:2]):
-            d.text((tx, cy + 19 + j * 12), ln, font=F_SANS(10), fill=(50, 50, 50))
+            d.text((tx, cy + 20 + j * 13), ln, font=F_SANS(10.5), fill=(50, 50, 50))
         # meta line: number, tag, region, badge, source
-        my = cy + 43
+        my = cy + 47
         num = f"{idx + 1:02d}"
         d.text((tx, my), num, font=F_MONO_BOLD(9.5), fill=RED)
         mx = tx + d.textlength(num + " ", font=F_MONO_BOLD(9.5))
@@ -489,7 +514,7 @@ def main():
 
     # ----- map -----
     map_y0 = y
-    map_h = 86
+    map_h = 70
     d.text((x0, map_y0), "WHERE IT HAPPENED \u2014 numbers match the stories above",
            font=F_SANS_BOLD(10.5), fill=INK)
     map_y0 += 16
@@ -530,13 +555,13 @@ def main():
     y += 11 * 11 + 4
 
     # ----- date-check bar -----
-    dc_h = 64
+    dc_h = 60
     d.rounded_rectangle([x0, y, x1, y + dc_h], radius=5, fill=(246, 226, 222))
     d.text((x0 + 8, y + 4), "DATE CHECK \u2014 famous stories that are NOT 4 December news",
            font=F_SANS_BOLD(10), fill=RED)
-    lines = wrap(d, NOT_TODAY, F_SANS(9), x1 - x0 - 16)
+    lines = wrap(d, NOT_TODAY, F_SANS(8.5), x1 - x0 - 16)
     for j, ln in enumerate(lines[:4]):
-        d.text((x0 + 8, y + 17 + j * 11), ln, font=F_SANS(9), fill=(60, 30, 30))
+        d.text((x0 + 8, y + 16 + j * 10.5), ln, font=F_SANS(8.5), fill=(60, 30, 30))
     y += dc_h + 6
 
     # ----- footer -----

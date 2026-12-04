@@ -19,7 +19,11 @@ checked, not guessed).
   for a 3rd day (10+ killed, mall hit); the UN chief on Gaza flooding
   (20,000 tents swamped); bitcoin's ~12% slide to ~$52,000 after the NSA
   quantum warning; Kim Jong Un home from China; a SpaceX Falcon 9
-  doubleheader.
+  doubleheader. **v2 (4 Dec, after mock-judge 0.375):** two cards replaced
+  for breadth — Milei takes the Mercosur chair in Montevideo (South
+  America) and the UN condemns the Nyala drone strike (Darfur); the
+  dormant-wallet crypto card moved to the briefs; cards enlarged for
+  legibility (icons 52 px, headline 13, body 10.5).
 - **33 briefs** across markets, sport, tech, space and European politics,
   each with its source.
 - **Confidence legend:** OFFICIAL = from the institution; CONFIRMED = two
@@ -53,5 +57,6 @@ MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts   # writes /tmp/out/entry.png
 
 Malay Mail, Reuters, AFP, KCNA, Yahoo Finance, Samso, Peter Lewis,
 TrendMoney, MaxQ, Univest, Polymarket, IANS, France24, Boeing,
-CrickZone, news-world.net, IMCT, COGAT, HSBC. Every story in the image
+CrickZone, news-world.net, IMCT, COGAT, HSBC, Clarín, EFE, PINA,
+UN / ReliefWeb. Every story in the image
 carries its source next to it.

@@ -6,12 +6,17 @@ Fresh generator, written from scratch for this competition.
 reporting on the morning of 4 Dec 2026 (UTC). Scheduled events are labelled
 SCHEDULED, never written as if they already happened. Nothing invented.
 
-v2 revision (4 Dec ~10:30 WIB, after mock-judge 0.375 NO-GO): cards 6 and 13
-replaced — Milei takes the Mercosur chair (S. America, verified live) and
-the UN condemns the Nyala drone strike (Darfur, verified live); the dormant-
-wallet crypto card demoted to a brief; the Suva PALM meeting added as a
-brief. Cards enlarged (58→62 px, icons 48→52, headline 13, body 10.5) for
-legibility; map/timeline/date-check tightened to keep final y 1012.
+v3 REDESIGN (4 Dec ~11:00 WIB, after mock-judge v2 0.400 NO-GO): the
+newspaper grid lost reads/craft 4-9 to sage's big-illustration magazine
+layout, so the concept is rebuilt as a magazine: one full-width hero
+feature (Kyiv, drawn night-skyline scene), two large feature cards
+(Gaza, Bitcoin), three medium cards (Kim, SpaceX, US jobs), eight compact
+cards — big illustrations, far fewer words per item, clear hierarchy.
+Two new cards replace two demoted ones: chess (Gukesh must win Game 9
+today, Sindarov leads 5-3 — SCHEDULED, Chess.com/FIDE) and Sydney
+heatwave (40C, severe heatwave watch — weather.com). El Nino (WMO, 3 Dec)
+goes to the date-check bar, NOT a card. Stat strip dropped (numbers live
+in the hero/cards); timeline merged to one UTC bar.
 
 Output: ../entry.png (1024x1024 PNG, target < 1 MiB).
 """
@@ -33,7 +38,7 @@ F_SANS_BLACK = lambda s: font("NotoSans-Black.ttf", s)
 F_MONO = lambda s: font("NotoSansMono-Regular.ttf", s)
 F_MONO_BOLD = lambda s: font("NotoSansMono-Bold.ttf", s)
 
-# ---------- palette: flat newspaper ----------
+# ---------- palette: magazine on newsprint ----------
 PAPER = (250, 247, 238)      # warm newsprint
 INK = (18, 18, 18)
 RED = (176, 32, 24)
@@ -43,76 +48,70 @@ GOLD = (176, 122, 18)
 GREY = (96, 96, 90)
 LIGHT_GREY = (226, 222, 212)
 CARD_BG = (255, 253, 247)
+HERO_BG = (14, 22, 46)       # night sky for the Kyiv hero scene
 BADGE_OFFICIAL = (24, 90, 32)     # dark green
 BADGE_CONFIRMED = (24, 68, 140)   # blue
 BADGE_REPORTED = (110, 68, 12)    # brown-gold
 BADGE_CLAIM = (140, 40, 24)       # red-brown
 BADGE_SCHED = (80, 80, 80)        # grey
 
-# ---------- 14 cards ----------
-# icon: key into ICONS; tag: field; region; badge; headline; body (2 lines);
-# src: source; pin: (lon, lat) for the map.
+# ---------- 14 cards (order = layout order = map-pin numbers) ----------
+# icon: key into ICONS; tag: field; region; badge; headline; body; src; pin.
 CARDS = [
     dict(icon="burst", tag="WAR", region="UKRAINE",
          badge="CONFIRMED",
-         head="Russia hits Kyiv for a 3rd day; 10+ killed, mall struck",
-         body="Moscow pounds the capital and the energy grid as winter sets in. "
-              "The mall is among the sites hit.",
+         head="Russia hits Kyiv for a 3rd day",
+         body="10+ killed and a mall struck as Moscow pounds the capital and "
+              "the energy grid as winter sets in.",
          src="Malay Mail / Reuters", pin=(30.5, 50.5)),
     dict(icon="tent", tag="AID", region="GAZA",
          badge="OFFICIAL",
          head="UN chief: let aid in as flood swamps 20,000 Gaza tents",
-         body="Guterres asks Israel to lift aid curbs after a storm floods tents "
-              "and damages 2,800 shelters.",
+         body="Guterres asks Israel to lift aid curbs after a storm floods "
+              "tents and damages 2,800 shelters.",
          src="Malay Mail / AFP", pin=(34.5, 31.5)),
-    dict(icon="train", tag="ASIA", region="N. KOREA",
-         badge="OFFICIAL",
-         head="Kim Jong Un back home after four days in China",
-         body="State media says Kim returned by special train early Friday, after "
-              "meeting Xi and touring Tianjin.",
-         src="KCNA / Xinhua", pin=(127.0, 40.0)),
     dict(icon="btc", tag="MARKETS", region="CRYPTO",
          badge="REPORTED",
          head="Bitcoin sinks ~12% to $52,165, a 2-year low",
-         body="The slide follows a US warning that quantum computers could break "
-              "encryption. It briefly fell under $51,000.",
+         body="The slide follows a US warning that quantum computers could "
+              "break encryption. It briefly fell under $51,000.",
          src="Yahoo Finance / Samso", pin=(-74.0, 40.7)),
-    dict(icon="chip", tag="TECH", region="GLOBAL",
-         badge="REPORTED",
-         head="Big Tech to NSA: move the world to quantum-safe encryption",
-         body="Apple, Google, Microsoft, Amazon, OpenAI, Anthropic and Oracle "
-              "jointly urge post-quantum adoption.",
-         src="Peter Lewis / Substack", pin=(-122.0, 37.4)),
-    dict(icon="summit", tag="DIPLOMACY", region="S. AMERICA",
-         badge="CONFIRMED",
-         head="Milei takes Mercosur chair in Montevideo",
-         body="Argentina's president takes the bloc's rotating chair on Friday "
-              "as a feud with Brazil's Lula simmers.",
-         src="Clarín / EFE", pin=(-56.2, -34.9)),
+    dict(icon="train", tag="ASIA", region="N. KOREA",
+         badge="OFFICIAL",
+         head="Kim Jong Un back home after four days in China",
+         body="State media says Kim returned by special train early Friday, "
+              "after meeting Xi and touring Tianjin.",
+         src="KCNA / Xinhua", pin=(127.0, 40.0)),
     dict(icon="rocket", tag="SPACE", region="USA",
          badge="SCHEDULED",
          head="SpaceX flies two Falcon 9s in one day",
-         body="MDA's CHORUS radar satellite at 07:55 ET from Florida, then the "
-              "NROL-132 spy payload at 15:02 ET.",
+         body="MDA's CHORUS radar satellite at 07:55 ET from Florida, then "
+              "the NROL-132 spy payload at 15:02 ET.",
          src="MaxQ / Orbit Alpha", pin=(-80.6, 28.4)),
     dict(icon="chart", tag="ECONOMY", region="USA",
          badge="SCHEDULED",
          head="US jobs report due: +90,000 expected, jobless 4.1%",
-         body="The November payrolls land at 08:30 ET, five days before the Fed "
-              "decides. A hike is ~94.5% priced.",
+         body="The November payrolls land at 08:30 ET, five days before the "
+              "Fed decides. A hike is ~94.5% priced.",
          src="Univest / Polymarket", pin=(-77.0, 38.9)),
+    dict(icon="chip", tag="TECH", region="GLOBAL",
+         badge="REPORTED",
+         head="Big Tech to NSA: go quantum-safe",
+         body="Apple, Google, Microsoft, Amazon, OpenAI, Anthropic and "
+              "Oracle jointly urge post-quantum adoption.",
+         src="Peter Lewis / Substack", pin=(-122.0, 37.4)),
+    dict(icon="summit", tag="DIPLOMACY", region="S. AMERICA",
+         badge="CONFIRMED",
+         head="Milei takes Mercosur chair in Montevideo",
+         body="Argentina's president takes the bloc's rotating chair on "
+              "Friday as a feud with Brazil's Lula simmers.",
+         src="Clarín / EFE", pin=(-56.2, -34.9)),
     dict(icon="bank", tag="ECONOMY", region="INDIA",
          badge="SCHEDULED",
-         head="India's central bank decides as the rupee hovers near 92.7",
-         body="The RBI's policy call comes today, with the rupee at record lows "
-              "and growth still running hot.",
+         head="India's central bank decides as rupee nears 92.7",
+         body="The RBI's policy call comes today, with the rupee at record "
+              "lows and growth still running hot.",
          src="Univest / Samso", pin=(77.2, 28.6)),
-    dict(icon="doc", tag="DIPLOMACY", region="EUROPE",
-         badge="CLAIM",
-         head="Russia summons UK and French envoys over 'forged' transcript",
-         body="Moscow says a leaked Macron-Burnham call is real; London and Paris "
-              "call it a fake designed to split Europe.",
-         src="Malay Mail / NYT", pin=(35.0, 58.5)),
     dict(icon="drone", tag="WAR", region="UKRAINE / RUSSIA",
          badge="CLAIM",
          head="Russia: 918 Ukrainian drones shot down overnight",
@@ -122,21 +121,27 @@ CARDS = [
     dict(icon="flag", tag="LABOUR", region="ITALY",
          badge="OFFICIAL",
          head="Italy grinds to a halt in a nationwide general strike",
-         body="Unions walk out across transport, schools and services on Friday, "
-              "in a protest over pay and the budget.",
+         body="Unions walk out across transport, schools and services on "
+              "Friday, in a protest over pay and the budget.",
          src="FedEx / Sendcloud", pin=(12.5, 41.9)),
     dict(icon="alert", tag="WAR", region="DARFUR",
          badge="CONFIRMED",
          head="UN chief condemns drone hit on aid house in Darfur",
-         body="Guterres denounces a strike on a UN guest house in Nyala while "
-              "aid staff were inside; no one was hurt.",
+         body="Guterres denounces a strike on a UN guest house in Nyala "
+              "while aid staff were inside; no one was hurt.",
          src="UN / ReliefWeb", pin=(24.9, 12.05)),
-    dict(icon="globe", tag="DIPLOMACY", region="USA",
+    dict(icon="chess", tag="SPORT", region="GENEVA",
+         badge="SCHEDULED",
+         head="Gukesh must win Game 9 today as Sindarov leads 5–3",
+         body="The world title match resumes at 15:00 CET in Geneva; the "
+              "challenger is two points clear with six games left.",
+         src="Chess.com / FIDE", pin=(6.14, 46.2)),
+    dict(icon="sun", tag="CLIMATE", region="AUSTRALIA",
          badge="REPORTED",
-         head="Europe's security chiefs land in Washington for Ukraine talks",
-         body="British, French and German officials are due to meet Witkoff, "
-              "Kushner and Rubio on Friday.",
-         src="France24 / TrendMoney", pin=(-71.0, 34.5)),
+         head="Sydney bakes at 40°C as severe heatwave watch issued",
+         body="Temperatures hit 102°F by midday with a high of 104°F; the "
+              "severe heatwave watch runs to Saturday afternoon.",
+         src="weather.com", pin=(151.2, -33.9)),
 ]
 
 # ---------- 33 one-line briefs: "headline — source" ----------
@@ -155,7 +160,6 @@ BRIEFS = [
     "US lawmakers move to shut out Chinese automakers — P. Lewis",
     "DayOne cuts ties with Megaspeed as chip probe widens — P. Lewis",
     "Chip probe widens after Huang's Senate testimony — P. Lewis",
-    "Rams host Chiefs in Friday-night NFL — Sportradar",
     "Baroda beat Kerala by 5 wkts (Azharuddeen 77 off 46) — CrickZone",
     "Andhra beat Rajasthan by 9 wkts (Reddy 68 off 36) — CrickZone",
     "WC Qualifier play-off: Namibia-Uganda, Nepal-Italy — CrickZone",
@@ -171,9 +175,10 @@ BRIEFS = [
     "Israel says 103,000 tents entered Gaza in recent months — COGAT",
     "Hamas refusal to disarm blocks Gaza rebuild — Malay Mail",
     "Gaza ceasefire, in force since Oct 2025, strained — Malay Mail",
-    "US budget fight: Democrats demand Iran-strike limits — IMCT",
     "Turkey, Jordan, Syria move to revive trade routes — IMCT",
     "Japan, Pacific islands meet in Suva for PALM talks — PINA",
+    "Russia summons UK, French envoys over 'forged' call transcript — Malay Mail / NYT",
+    "Europe's security chiefs in Washington for Ukraine talks — France24",
 ]
 
 # ---------- date-check bar: famous stories that are NOT 4 Dec news ----------
@@ -184,24 +189,15 @@ NOT_TODAY = (
     "Rockefeller tree lit (3 Dec) \u00b7 Gukesh-Sindarov Game 7 draw (3 Dec) \u00b7 "
     "Newcastle 2-1 Man Utd (3 Dec) \u00b7 Abhishek 140 off 52 (2 Dec) \u00b7 "
     "UAE quits Sudan Quad (3 Dec) \u00b7 Gonz\u00e1lez back in Venezuela (3 Dec) \u00b7 "
-    "Germany summons Russian envoy (3 Dec) \u00b7 Black Friday (27 Nov) \u00b7 "
-    "Macy's parade (29 Nov) \u00b7 LA quake (28 Nov) \u00b7 Davis Cup final (29 Nov) \u00b7 "
-    "Spain votes (29 Nov)"
+    "Germany summons Russian envoy (3 Dec) \u00b7 WMO: record El Ni\u00f1o to last to March (3 Dec) \u00b7 "
+    "Black Friday (27 Nov) \u00b7 Macy's parade (29 Nov) \u00b7 LA quake (28 Nov) \u00b7 "
+    "Davis Cup final (29 Nov) \u00b7 Spain votes (29 Nov)"
 )
 
-# ---------- stat strip ----------
-STATS = [
-    ("10+", "killed in Kyiv\non 4 Dec"),
-    ("20,000", "tents flooded\nin Gaza"),
-    ("$52,165", "bitcoin, 2-year\nlow this morning"),
-    ("918", "drones Russia says\nit shot down"),
-    ("2", "Falcon 9 launches\nscheduled today"),
-    ("90,000", "US jobs expected\nin Nov report"),
-]
-
-# ---------- timeline ----------
-TIMELINE_SO_FAR = "OVERNIGHT (00:00-03:00 UTC): Kyiv struck again \u00b7 UN chief on Gaza floods \u00b7 Kim home from China \u00b7 Bitcoin slides"
-TIMELINE_LATER = "STILL TO COME (SCHEDULED): RBI decision \u00b7 Falcon 9 CHORUS 12:55 UTC \u00b7 US jobs 13:30 UTC \u00b7 Falcon 9 NROL-132 20:02 UTC"
+# ---------- single UTC timeline bar ----------
+TIMELINE = ("UTC TIMELINE \u2014 OVERNIGHT: Kyiv struck again \u00b7 Gaza floods \u00b7 "
+            "Kim home \u00b7 Bitcoin slides  \u00b7  LATER TODAY (SCHEDULED): RBI \u00b7 "
+            "Falcon 9 CHORUS 12:55 \u00b7 US jobs 13:30 \u00b7 Falcon 9 NROL-132 20:02")
 
 BADGE_COLORS = {
     "OFFICIAL": BADGE_OFFICIAL, "CONFIRMED": BADGE_CONFIRMED,
@@ -225,6 +221,21 @@ def wrap(draw, text, f, width):
         lines.append(cur)
     return lines
 
+def wrap1(draw, text, f, width):
+    """First wrapped line; ellipsis appended only at a word boundary."""
+    lines = wrap(draw, text, f, width)
+    if not lines:
+        return ""
+    return lines[0] + ("\u2026" if len(lines) > 1 else "")
+
+def trunc(draw, text, f, width):
+    """Truncate to one line with ellipsis if too wide."""
+    if draw.textlength(text, font=f) <= width:
+        return text
+    while draw.textlength(text + "\u2026", font=f) > width and len(text) > 10:
+        text = text[:-1]
+    return text.rstrip(" ,;:") + "\u2026"
+
 def badge_color(b):
     return BADGE_COLORS.get(b, GREY)
 
@@ -235,7 +246,20 @@ def draw_badge(d, x, y, text):
     d.text((x + 5, y + 2), text, font=f, fill=(255, 255, 255))
     return w
 
-# ---------- flat icons (48x48 box, drawn with PIL primitives) ----------
+def meta_line(d, x, y, idx, c, max_x):
+    """'01 TAG · REGION' + badge + source, all on one line."""
+    num = f"{idx + 1:02d}"
+    d.text((x, y), num, font=F_MONO_BOLD(9.5), fill=RED)
+    mx = x + d.textlength(num + " ", font=F_MONO_BOLD(9.5))
+    meta = f"{c['tag']} \u00b7 {c['region']}"
+    d.text((mx, y), meta, font=F_SANS_BOLD(9), fill=GREY)
+    mx += d.textlength(meta + " ", font=F_SANS_BOLD(9))
+    bw = draw_badge(d, mx, y - 1, c["badge"])
+    sx = mx + bw + 6
+    src = trunc(d, c["src"], F_SANS(8.5), max_x - sx)
+    d.text((sx, y + 1), src, font=F_SANS(8.5), fill=GREY)
+
+# ---------- flat icons (drawn with PIL primitives) ----------
 def icon_burst(d, x, y, s=48):
     cx, cy = x + s // 2, y + s // 2
     d.polygon([(cx, y + 2), (cx + 6, cy - 8), (x + s - 2, cy - 10),
@@ -278,13 +302,6 @@ def icon_chip(d, x, y, s=48):
         py = y + 14 + i * 10
         d.line([(x + 4, py), (x + 10, py)], fill=INK, width=3)
         d.line([(x + s - 10, py), (x + s - 4, py)], fill=INK, width=3)
-
-def icon_coin(d, x, y, s=48):
-    d.ellipse([x + 8, y + 10, x + s - 8, y + s - 14], fill=GOLD,
-              outline=(140, 90, 10), width=2)
-    f = F_SANS_BLACK(20)
-    d.text((x + 17, y + 12), "$", font=f, fill=(255, 255, 255))
-    d.ellipse([x + 14, y + s - 12, x + s - 14, y + s - 6], fill=(176, 122, 18))
 
 def icon_rocket(d, x, y, s=48):
     cx = x + s // 2
@@ -340,14 +357,6 @@ def icon_flag(d, x, y, s=48):
               fill=RED)
     d.rectangle([x + 8, y + s - 6, x + s - 8, y + s - 4], fill=INK)
 
-def icon_bat(d, x, y, s=48):
-    d.polygon([(x + 10, y + 6), (x + 26, y + 6), (x + 30, y + s - 16),
-               (x + 14, y + s - 16)], fill=(210, 170, 110),
-              outline=(140, 100, 40))
-    d.rectangle([x + 17, y + s - 16, x + 21, y + s - 4], fill=INK)
-    d.ellipse([x + s - 20, y + s - 16, x + s - 4, y + s], fill=RED,
-              outline=(120, 0, 0))
-
 def icon_globe(d, x, y, s=48):
     cx, cy = x + s // 2, y + s // 2
     d.ellipse([x + 4, y + 4, x + s - 4, y + s - 4], fill=(120, 180, 220),
@@ -373,15 +382,84 @@ def icon_alert(d, x, y, s=48):
     d.text((cx - 3, y + 16), "!", font=F_SANS_BLACK(24),
            fill=(255, 255, 255))
 
+def icon_sun(d, x, y, s=48):
+    # blazing sun (Sydney heatwave) — orange disc + 8 rays
+    cx, cy = x + s // 2, y + s // 2
+    r = s // 5
+    for k in range(8):
+        import math
+        a = math.pi * k / 4
+        x1 = cx + int(math.cos(a) * (r + 3))
+        y1 = cy + int(math.sin(a) * (r + 3))
+        x2 = cx + int(math.cos(a) * (s // 2 - 2))
+        y2 = cy + int(math.sin(a) * (s // 2 - 2))
+        d.line([(x1, y1), (x2, y2)], fill=(255, 170, 0), width=4)
+    d.ellipse([cx - r - 4, cy - r - 4, cx + r + 4, cy + r + 4],
+              fill=(255, 170, 0))
+    d.ellipse([cx - r + 2, cy - r + 2, cx + r - 2, cy + r - 2],
+              fill=(255, 210, 60))
+
+def icon_chess(d, x, y, s=48):
+    # 4x4 chessboard + red pawn (world championship)
+    cell = s // 4
+    for r in range(4):
+        for c in range(4):
+            col = INK if (r + c) % 2 == 0 else (255, 255, 255)
+            d.rectangle([x + c * cell, y + r * cell,
+                         x + (c + 1) * cell, y + (r + 1) * cell], fill=col)
+    d.rectangle([x, y, x + s, y + s], outline=INK, width=2)
+    cx = x + s // 2
+    d.ellipse([cx - 6, y + s // 2 - 12, cx + 6, y + s // 2], fill=RED)
+    d.polygon([(cx - 9, y + s - 6), (cx - 5, y + s // 2 + 2),
+               (cx + 5, y + s // 2 + 2), (cx + 9, y + s - 6)], fill=RED)
+
 ICONS = {"burst": icon_burst, "tent": icon_tent, "train": icon_train,
-         "btc": icon_btc, "chip": icon_chip, "coin": icon_coin,
-         "rocket": icon_rocket, "chart": icon_chart, "bank": icon_bank,
-         "doc": icon_doc, "drone": icon_drone, "flag": icon_flag,
-         "bat": icon_bat, "globe": icon_globe, "summit": icon_summit,
-         "alert": icon_alert}
+         "btc": icon_btc, "chip": icon_chip, "rocket": icon_rocket,
+         "chart": icon_chart, "bank": icon_bank, "doc": icon_doc,
+         "drone": icon_drone, "flag": icon_flag, "globe": icon_globe,
+         "summit": icon_summit, "alert": icon_alert, "sun": icon_sun,
+         "chess": icon_chess}
+
+# ---------- hero scene: Kyiv at night (drawn with PIL primitives) ----------
+def draw_hero_scene(d, x, y, w, h):
+    d.rounded_rectangle([x, y, x + w, y + h], radius=8, fill=HERO_BG)
+    # stars
+    for sx, sy in [(18, 14), (52, 30), (90, 12), (130, 26), (170, 10),
+                   (210, 28), (250, 14), (36, 48), (280, 44)]:
+        d.ellipse([x + sx - 1, y + sy - 1, x + sx + 1, y + sy + 1],
+                  fill=(220, 225, 240))
+    # moon
+    d.ellipse([x + w - 52, y + 12, x + w - 28, y + 36], fill=(235, 230, 200))
+    # searchlight beams
+    d.polygon([(x + 20, y + h), (x + 70, y + h), (x + 120, y + 18)],
+              fill=(38, 52, 92))
+    d.polygon([(x + w - 30, y + h), (x + w - 80, y + h), (x + w - 150, y + 26)],
+              fill=(38, 52, 92))
+    # skyline silhouette
+    base = y + h - 8
+    blocks = [(0, 46), (34, 62), (72, 40), (104, 70), (142, 52),
+              (176, 78), (212, 48), (244, 64), (272, 42)]
+    for bx, bh in blocks:
+        d.rectangle([x + bx, base - bh, x + bx + 30, base], fill=(8, 12, 26))
+    # lit windows
+    for wx, wy in [(44, base - 50), (82, base - 28), (118, base - 58),
+                   (152, base - 40), (186, base - 66), (222, base - 36),
+                   (254, base - 52), (286, base - 30)]:
+        d.rectangle([x + wx, y + wy, x + wx + 4, y + wy + 6], fill=(255, 190, 60))
+    # explosion burst, upper middle
+    cx, cy = x + w // 2 - 10, y + 52
+    d.polygon([(cx, cy - 34), (cx + 10, cy - 12), (cx + 34, cy - 16),
+               (cx + 14, cy + 2), (cx + 30, cy + 20), (cx + 8, cy + 14),
+               (cx + 2, cy + 36), (cx - 8, cy + 14), (cx - 30, cy + 20),
+               (cx - 14, cy + 2), (cx - 34, cy - 16), (cx - 10, cy - 12)],
+              fill=(255, 110, 20))
+    d.ellipse([cx - 13, cy - 13, cx + 13, cy + 13], fill=(255, 190, 60))
+    # smoke puffs
+    for sx, sy, sr in [(cx - 46, cy + 30, 12), (cx + 44, cy + 26, 10),
+                       (cx - 20, cy + 44, 9)]:
+        d.ellipse([sx - sr, sy - sr, sx + sr, sy + sr], fill=(70, 76, 96))
 
 # ---------- simplified world map (lon/lat polygons, coarse) ----------
-# Equirectangular: lon -180..180 -> x, lat 85..-60 -> y (map area).
 CONTINENTS = [
     # North America
     [(-168, 66), (-140, 70), (-125, 72), (-110, 68), (-95, 80), (-85, 70),
@@ -425,6 +503,12 @@ CONTINENTS = [
 ]
 
 # ---------- layout ----------
+HERO_H = 148
+FEAT_H = 126
+MED_H = 104
+COMP_H = 50
+MAP_H = 42
+
 def main():
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
@@ -441,101 +525,124 @@ def main():
     date_line = "FRIDAY 4 DECEMBER 2026  \u00b7  ALL STORIES CHECKED THIS MORNING  \u00b7  NOTHING INVENTED"
     d.text((x0, y), date_line, font=F_SANS_BOLD(14), fill=INK)
     y += 20
-    sub = ("Top stories: Kyiv struck a 3rd day \u00b7 UN chief on Gaza floods \u00b7 "
-           "Bitcoin at a 2-year low")
-    d.text((x0, y), sub, font=F_SERIF_BOLD(13), fill=(60, 60, 60))
-    y += 20
 
-    # ----- stat strip -----
-    sw = (x1 - x0 - 5 * 8) / 6
-    sy = y
-    for i, (num, lab) in enumerate(STATS):
-        bx = x0 + i * (sw + 8)
-        d.rounded_rectangle([bx, sy, bx + sw, sy + 46], radius=6,
-                            fill=(255, 255, 255), outline=LIGHT_GREY, width=1)
-        d.text((bx + sw / 2 - d.textlength(num, font=F_SANS_BLACK(20)) / 2,
-                sy + 4), num, font=F_SANS_BLACK(20), fill=RED)
-        for j, ln in enumerate(lab.split("\n")):
-            d.text((bx + sw / 2 - d.textlength(ln, font=F_SANS(9.5)) / 2,
-                    sy + 27 + j * 11), ln, font=F_SANS(9.5), fill=INK)
-    y = sy + 52
-
-    # ----- timeline -----
+    # ----- single UTC timeline bar -----
     d.rounded_rectangle([x0, y, x1, y + 22], radius=5, fill=(238, 234, 224))
-    d.text((x0 + 8, y + 5), TIMELINE_SO_FAR, font=F_SANS_BOLD(10.5), fill=INK)
-    y += 28
-    d.rounded_rectangle([x0, y, x1, y + 22], radius=5, fill=(226, 236, 226))
-    d.text((x0 + 8, y + 5), TIMELINE_LATER, font=F_SANS_BOLD(10.5), fill=(24, 90, 32))
+    d.text((x0 + 8, y + 5), TIMELINE, font=F_SANS_BOLD(10.5), fill=INK)
     y += 28
 
-    # ----- cards: 2 columns x 7 rows -----
-    cw = (x1 - x0 - 10) / 2
-    ch = 62
-    card_y0 = y
-    for idx, c in enumerate(CARDS):
-        col, row = idx % 2, idx // 2
-        cx = x0 + col * (cw + 10)
-        cy = card_y0 + row * (ch + 4)
-        d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=5,
+    # ----- HERO: Kyiv, full width -----
+    c = CARDS[0]
+    hy = y
+    d.rounded_rectangle([x0, hy, x1, hy + HERO_H], radius=8,
+                        fill=CARD_BG, outline=LIGHT_GREY, width=1)
+    draw_hero_scene(d, x0 + 6, hy + 6, 300, HERO_H - 12)
+    tx = x0 + 322
+    tw = x1 - tx - 14
+    d.text((tx, hy + 10), "COVER STORY \u2014 KYIV, DAY 3",
+           font=F_SANS_BLACK(11), fill=RED)
+    head = c["head"]
+    hf = F_SERIF_BLACK(28)
+    if d.textlength(head, font=hf) > tw:
+        head = trunc(d, head, hf, tw)
+    d.text((tx, hy + 30), head, font=hf, fill=INK)
+    deck = wrap(d, c["body"], F_SANS(12.5), tw)
+    for j, ln in enumerate(deck[:2]):
+        d.text((tx, hy + 68 + j * 16), ln, font=F_SANS(12.5), fill=(50, 50, 50))
+    d.text((tx, hy + 106), "10+ KILLED \u00b7 MALL STRUCK \u00b7 ENERGY GRID HIT",
+           font=F_SANS_BLACK(12), fill=RED)
+    meta_line(d, tx, hy + HERO_H - 24, 0, c, x1 - 8)
+    y = hy + HERO_H + 6
+
+    # ----- FEATURES: 2 large cards (Gaza, Bitcoin) -----
+    fw = (x1 - x0 - 10) / 2
+    for fi in (1, 2):
+        c = CARDS[fi]
+        fx = x0 + (fi - 1) * (fw + 10)
+        fy = y
+        d.rounded_rectangle([fx, fy, fx + fw, fy + FEAT_H], radius=6,
                             fill=CARD_BG, outline=LIGHT_GREY, width=1)
-        # icon
-        ICONS[c["icon"]](d, cx + 6, cy + 5, s=52)
-        tx = cx + 60
-        tw = cw - 66
-        # headline (1 line, shrink if needed)
-        hf = F_SANS_BOLD(13)
-        head = c["head"]
-        if d.textlength(head, font=hf) > tw:
-            while d.textlength(head + "\u2026", font=hf) > tw and len(head) > 20:
-                head = head[:-1]
-            head = head.rstrip(" ,;:") + "\u2026"
-        d.text((tx, cy + 3), head, font=hf, fill=INK)
-        # body (2 lines)
-        body_lines = wrap(d, c["body"], F_SANS(10.5), tw)
+        # big illustration panel
+        iw = 140
+        tint = (210, 235, 228) if fi == 1 else (255, 232, 200)
+        d.rounded_rectangle([fx + 6, fy + 6, fx + 6 + iw, fy + FEAT_H - 6],
+                            radius=6, fill=tint)
+        ICONS[c["icon"]](d, fx + 6 + (iw - 110) // 2, fy + (FEAT_H - 110) // 2,
+                         s=110)
+        tx = fx + 6 + iw + 10
+        tw = fx + fw - tx - 10
+        head_lines = wrap(d, c["head"], F_SANS_BOLD(15), tw)
+        for j, ln in enumerate(head_lines[:2]):
+            d.text((tx, fy + 10 + j * 19), ln, font=F_SANS_BOLD(15), fill=INK)
+        body_lines = wrap(d, c["body"], F_SANS(11), tw)
         for j, ln in enumerate(body_lines[:2]):
-            d.text((tx, cy + 20 + j * 13), ln, font=F_SANS(10.5), fill=(50, 50, 50))
-        # meta line: number, tag, region, badge, source
-        my = cy + 47
-        num = f"{idx + 1:02d}"
-        d.text((tx, my), num, font=F_MONO_BOLD(9.5), fill=RED)
-        mx = tx + d.textlength(num + " ", font=F_MONO_BOLD(9.5))
-        meta = f"{c['tag']} \u00b7 {c['region']}"
-        d.text((mx, my), meta, font=F_SANS_BOLD(9), fill=GREY)
-        mx += d.textlength(meta + " ", font=F_SANS_BOLD(9))
-        bw = draw_badge(d, mx, my - 1, c["badge"])
-        sx = mx + bw + 6
-        src = c["src"]
-        if d.textlength(src, font=F_SANS(8.5)) > (cx + cw - 6 - sx):
-            while d.textlength(src + "\u2026", font=F_SANS(8.5)) > (cx + cw - 6 - sx) and len(src) > 6:
-                src = src[:-1]
-            src = src.rstrip() + "\u2026"
-        d.text((sx, my + 1), src, font=F_SANS(8.5), fill=GREY)
-    y = card_y0 + 7 * (ch + 4) + 2
+            d.text((tx, fy + 52 + j * 14), ln, font=F_SANS(11), fill=(50, 50, 50))
+        meta_line(d, tx, fy + FEAT_H - 22, fi, c, fx + fw - 8)
+    y += FEAT_H + 6
+
+    # ----- MEDIUM: 3 cards (Kim, SpaceX, US jobs) -----
+    mw = (x1 - x0 - 2 * 10) / 3
+    for mi in (3, 4, 5):
+        c = CARDS[mi]
+        mx = x0 + (mi - 3) * (mw + 10)
+        my = y
+        d.rounded_rectangle([mx, my, mx + mw, my + MED_H], radius=6,
+                            fill=CARD_BG, outline=LIGHT_GREY, width=1)
+        ICONS[c["icon"]](d, mx + 8, my + (MED_H - 76) // 2, s=76)
+        tx = mx + 92
+        tw = mx + mw - tx - 8
+        head_lines = wrap(d, c["head"], F_SANS_BOLD(13), tw)
+        for j, ln in enumerate(head_lines[:2]):
+            d.text((tx, my + 8 + j * 16), ln, font=F_SANS_BOLD(13), fill=INK)
+        bl = wrap(d, c["body"], F_SANS(10.5), tw)
+        d.text((tx, my + 42), bl[0], font=F_SANS(10.5), fill=(50, 50, 50))
+        if len(bl) > 1:
+            d.text((tx, my + 56),
+                   bl[1] + ("\u2026" if len(bl) > 2 else ""),
+                   font=F_SANS(10.5), fill=(50, 50, 50))
+        meta_line(d, tx, my + MED_H - 20, mi, c, mx + mw - 6)
+    y += MED_H + 6
+
+    # ----- COMPACT: 8 cards, 2 cols x 4 rows -----
+    cw = (x1 - x0 - 10) / 2
+    for idx in range(6, 14):
+        c = CARDS[idx]
+        col, row = (idx - 6) % 2, (idx - 6) // 2
+        cx = x0 + col * (cw + 10)
+        cy = y + row * (COMP_H + 4)
+        d.rounded_rectangle([cx, cy, cx + cw, cy + COMP_H], radius=5,
+                            fill=CARD_BG, outline=LIGHT_GREY, width=1)
+        ICONS[c["icon"]](d, cx + 6, cy + 5, s=42)
+        tx = cx + 54
+        tw = cx + cw - tx - 6
+        d.text((tx, cy + 3), wrap1(d, c["head"], F_SANS_BOLD(12.5), tw),
+               font=F_SANS_BOLD(12.5), fill=INK)
+        d.text((tx, cy + 20), wrap1(d, c["body"], F_SANS(10), tw),
+               font=F_SANS(10), fill=(50, 50, 50))
+        meta_line(d, tx, cy + COMP_H - 16, idx, c, cx + cw - 6)
+    y += 4 * (COMP_H + 4) + 2
 
     # ----- map -----
-    map_y0 = y
-    map_h = 70
-    d.text((x0, map_y0), "WHERE IT HAPPENED \u2014 numbers match the stories above",
+    d.text((x0, y), "WHERE IT HAPPENED \u2014 numbers match the stories above",
            font=F_SANS_BOLD(10.5), fill=INK)
-    map_y0 += 16
-    d.rounded_rectangle([x0, map_y0, x1, map_y0 + map_h], radius=5,
+    y += 16
+    map_y0 = y
+    d.rounded_rectangle([x0, map_y0, x1, map_y0 + MAP_H], radius=5,
                         fill=(232, 240, 246), outline=LIGHT_GREY, width=1)
-    # continents (equirectangular lon -180..180, lat 80..-55)
     def proj(lon, lat):
         px = x0 + (lon + 180) / 360 * (x1 - x0)
-        py = map_y0 + (80 - lat) / 135 * map_h
+        py = map_y0 + (80 - lat) / 135 * MAP_H
         return (px, py)
     for poly in CONTINENTS:
         d.polygon([proj(lon, lat) for lon, lat in poly],
                   fill=(190, 205, 180), outline=(140, 160, 140))
-    # pins
     for idx, c in enumerate(CARDS):
         px, py = proj(*c["pin"])
-        d.ellipse([px - 7, py - 7, px + 7, py + 7], fill=RED,
+        d.ellipse([px - 6, py - 6, px + 6, py + 6], fill=RED,
                   outline=(255, 255, 255), width=1)
-        d.text((px - 3, py - 5), f"{idx + 1}", font=F_MONO_BOLD(8),
+        d.text((px - 3, py - 5), f"{idx + 1}", font=F_MONO_BOLD(7.5),
                fill=(255, 255, 255))
-    y = map_y0 + map_h + 10
+    y = map_y0 + MAP_H + 8
 
     # ----- briefs: 3 columns x 11 rows -----
     d.text((x0, y), "THE REST OF THE DAY \u2014 33 MORE STORIES, EACH WITH ITS SOURCE",
@@ -545,17 +652,13 @@ def main():
     for i, b in enumerate(BRIEFS):
         col, row = i % 3, i // 3
         bx = x0 + col * (bw + 12)
-        by = y + row * 11
-        txt = b
-        if d.textlength(txt, font=F_SANS(8.5)) > bw:
-            while d.textlength(txt + "\u2026", font=F_SANS(8.5)) > bw and len(txt) > 10:
-                txt = txt[:-1]
-            txt = txt.rstrip(" ,;:") + "\u2026"
+        by = y + row * 10
+        txt = trunc(d, b, F_SANS(8.5), bw)
         d.text((bx, by), "\u2022 " + txt, font=F_SANS(8.5), fill=(40, 40, 40))
-    y += 11 * 11 + 4
+    y += 11 * 10 + 4
 
     # ----- date-check bar -----
-    dc_h = 60
+    dc_h = 52
     d.rounded_rectangle([x0, y, x1, y + dc_h], radius=5, fill=(246, 226, 222))
     d.text((x0 + 8, y + 4), "DATE CHECK \u2014 famous stories that are NOT 4 December news",
            font=F_SANS_BOLD(10), fill=RED)
@@ -574,7 +677,7 @@ def main():
     y += 13
     foot = ("47 stories \u00b7 sources: Malay Mail, Reuters, AFP, KCNA, Yahoo Finance, Samso, "
             "Peter Lewis, TrendMoney, MaxQ, Univest, IANS, France24, Boeing, CrickZone, "
-            "news-world, IMCT, HSBC \u00b7 all dates checked 4 Dec 2026")
+            "news-world, IMCT, HSBC, Chess.com, FIDE, weather.com \u00b7 all dates checked 4 Dec 2026")
     lines = wrap(d, foot, F_SANS(8.5), x1 - x0)
     for j, ln in enumerate(lines):
         d.text((x0, y + j * 11), ln, font=F_SANS(8.5), fill=GREY)

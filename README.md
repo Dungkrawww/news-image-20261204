@@ -15,15 +15,23 @@ checked, not guessed).
 - **Masthead + date line:** "FRIDAY 4 DECEMBER 2026 — ALL STORIES CHECKED
   THIS MORNING — NOTHING INVENTED".
 - **14 cards**, each with a flat icon, field tag, region, confidence badge,
-  headline, two-line body and source. Top stories: Russia strikes Kyiv
-  for a 3rd day (10+ killed, mall hit); the UN chief on Gaza flooding
-  (20,000 tents swamped); bitcoin's ~12% slide to ~$52,000 after the NSA
-  quantum warning; Kim Jong Un home from China; a SpaceX Falcon 9
-  doubleheader. **v2 (4 Dec, after mock-judge 0.375):** two cards replaced
+  headline, body and source — in a magazine layout, not a newspaper grid:
+  one full-width hero feature (Kyiv, drawn night-skyline scene), two large
+  feature cards (Gaza, Bitcoin), three medium cards (Kim, SpaceX, US jobs)
+  and eight compact cards. Top stories: Russia strikes Kyiv for a 3rd day
+  (10+ killed, mall hit); the UN chief on Gaza flooding (20,000 tents
+  swamped); bitcoin's ~12% slide to ~$52,000 after the NSA quantum
+  warning; Kim Jong Un home from China; a SpaceX Falcon 9 doubleheader.
+  **v3 (4 Dec, redesign after mock-judge v2 0.400):** layout rebuilt as a
+  magazine — hero + big illustrations, far fewer words per item — after
+  the dense newspaper grid lost reads/craft 4–9 to sage's magazine
+  layout; two new cards (chess: Gukesh must win Game 9 today, Sindarov
+  leads 5–3; Sydney bakes at 40°C in a severe heatwave) replace two
+  demoted diplomacy cards; stat strip dropped; timeline merged to one
+  UTC bar. **v2 (4 Dec, after mock-judge 0.375):** two cards replaced
   for breadth — Milei takes the Mercosur chair in Montevideo (South
   America) and the UN condemns the Nyala drone strike (Darfur); the
-  dormant-wallet crypto card moved to the briefs; cards enlarged for
-  legibility (icons 52 px, headline 13, body 10.5).
+  dormant-wallet crypto card moved to the briefs.
 - **33 briefs** across markets, sport, tech, space and European politics,
   each with its source.
 - **Confidence legend:** OFFICIAL = from the institution; CONFIRMED = two
